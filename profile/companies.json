@@ -1,0 +1,13 @@
+{
+	"_note": "Company job boards read through their public ATS APIs. Add a slug to track a company; a wrong slug only logs a failure. Location filtering happens in score.ts.",
+	"ashby": [
+		"supabase", "linear", "posthog", "resend", "clerk", "inngest", "n8n", "deel", "neon", "zapier",
+		"railway", "replit", "vercel", "render", "mintlify", "raycast", "plain", "ramp", "warp", "airbyte",
+		"oyster", "turing", "andela", "launchdarkly"
+	],
+	"greenhouse": [
+		"gitlab", "remotecom", "wizeline", "nubank", "cloudflare", "grafanalabs", "elastic", "canonical",
+		"airtable", "webflow", "netlify", "planetscale", "mongodb", "twilio", "okta", "datadog", "mozilla"
+	],
+	"lever": ["toptal", "binance"]
+}

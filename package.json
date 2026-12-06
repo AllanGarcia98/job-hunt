@@ -1,0 +1,18 @@
+{
+	"name": "job-hunt",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"collect": "node --no-warnings src/cli.ts collect",
+		"rescore": "node --no-warnings src/cli.ts rescore",
+		"top": "node --no-warnings src/cli.ts top",
+		"add-job": "node --no-warnings src/cli.ts add",
+		"mark": "node --no-warnings src/cli.ts set",
+		"show": "node --no-warnings src/cli.ts show",
+		"dashboard": "node --no-warnings src/server.ts",
+		"cv": "node --no-warnings src/cv.ts"
+	},
+	"engines": {
+		"node": ">=24"
+	}
+}

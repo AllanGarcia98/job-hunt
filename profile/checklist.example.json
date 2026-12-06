@@ -1,0 +1,22 @@
+[
+	{
+		"id": "linkedin",
+		"label": "LinkedIn matches the CV (headline, dates, Open to work for recruiters)",
+		"hint": "Recruiters cross-check LinkedIn before they reach out."
+	},
+	{
+		"id": "github",
+		"label": "GitHub profile README and 1\u20132 pinned public repos",
+		"hint": "An empty GitHub reads as no evidence."
+	},
+	{
+		"id": "pools",
+		"label": "Profiles on talent marketplaces that hire in your region",
+		"hint": "e.g. Turing, Andela, Toptal, Arc.dev"
+	},
+	{
+		"id": "pitch",
+		"label": "Rehearse a 60-second \"Tell me about yourself\"",
+		"hint": "Use /mock in Claude Code."
+	}
+]

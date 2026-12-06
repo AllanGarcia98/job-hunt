@@ -1,0 +1,93 @@
+{
+	"name": "Jordan Rivera",
+	"country": "Colombia",
+	"location": "Medellín, Colombia (UTC-5)",
+	"english": "Professional",
+	"headline": "Full-stack engineer (TypeScript, React, Node.js, PostgreSQL)",
+	"yearsExperience": 5,
+	"preferences": {
+		"jobTypes": [
+			"full_time",
+			"contract"
+		],
+		"remoteOnly": true,
+		"minMonthlyUsd": 2000,
+		"targetMonthlyUsd": 3500,
+		"minHourlyUsd": 15,
+		"avoidInterview": [
+			"leetcode",
+			"hackerrank",
+			"codility",
+			"whiteboard"
+		],
+		"preferInterview": [
+			"take-home",
+			"paid trial",
+			"portfolio review",
+			"system design"
+		]
+	},
+	"skills": {
+		"core": [
+			"typescript",
+			"javascript",
+			"react",
+			"next.js",
+			"node",
+			"postgres",
+			"postgresql",
+			"prisma",
+			"sql",
+			"full stack",
+			"full-stack",
+			"fullstack"
+		],
+		"strong": [
+			"aws",
+			"tailwind",
+			"rest",
+			"api",
+			"zod",
+			"playwright",
+			"vitest",
+			"vercel",
+			"saas",
+			"ai",
+			"llm"
+		],
+		"weak": [
+			"java",
+			"c#",
+			".net",
+			"php",
+			"ruby",
+			"rails",
+			"go",
+			"golang",
+			"rust",
+			"scala",
+			"kotlin",
+			"swift",
+			"c++",
+			"python",
+			"django",
+			"angular",
+			"vue",
+			"salesforce",
+			"wordpress",
+			"magento",
+			"blockchain",
+			"solidity",
+			"web3",
+			"flutter",
+			"laravel",
+			"elixir"
+		]
+	},
+	"experienceSource": "profile/cv.json",
+	"links": {
+		"github": "https://github.com/example",
+		"linkedin": "",
+		"portfolio": ""
+	}
+}

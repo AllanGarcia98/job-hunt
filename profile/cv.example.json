@@ -1,0 +1,131 @@
+{
+	"_note": "Fictional example. Copy to profile/cv.json and replace with your own facts. Bullet tags let tailored CVs pick and reorder.",
+	"name": "Jordan Rivera",
+	"headline": "Senior Full-Stack Engineer",
+	"tagline": "TypeScript · React · Node.js · PostgreSQL",
+	"contact": {
+		"location": "Medellín, Colombia · UTC-5",
+		"email": "jordan@example.com",
+		"phone": "",
+		"github": "github.com/example",
+		"linkedin": ""
+	},
+	"availability": "Available now · Remote · Full-time or contract",
+	"summary": "Full-stack engineer with 5 years building B2B SaaS. I take features from schema to API, UI, tests and release.",
+	"defaults": {
+		"maxBullets": {
+			"Acme Logistics": 4
+		}
+	},
+	"experience": [
+		{
+			"company": "Acme Logistics",
+			"role": "Senior Full-Stack Engineer",
+			"period": "Mar 2023 – Present",
+			"location": "Remote",
+			"context": "Shipment tracking SaaS for mid-size carriers.",
+			"bullets": [
+				{
+					"tags": [
+						"backend",
+						"data"
+					],
+					"text": "Designed the multi-tenant Postgres schema and migrations for shipments, stops and invoices."
+				},
+				{
+					"tags": [
+						"frontend",
+						"product"
+					],
+					"text": "Built the dispatcher dashboard in Next.js with live shipment status."
+				},
+				{
+					"tags": [
+						"backend"
+					],
+					"text": "Moved webhook ingestion to an idempotent queue with retries; zero duplicate events since."
+				},
+				{
+					"tags": [
+						"testing"
+					],
+					"text": "Added Playwright and Vitest suites to CI with preview deploys per PR."
+				},
+				{
+					"tags": [
+						"ai",
+						"backend"
+					],
+					"text": "Shipped an LLM feature that drafts customer replies for agents to approve."
+				}
+			]
+		},
+		{
+			"company": "Studio Norte",
+			"role": "Full-Stack Developer",
+			"period": "Jan 2021 – Feb 2023",
+			"location": "Medellín",
+			"context": "Product studio building web apps for clients.",
+			"bullets": [
+				{
+					"tags": [
+						"frontend"
+					],
+					"text": "Built React apps and a shared component library for four client products."
+				}
+			]
+		}
+	],
+	"projects": [
+		{
+			"name": "Side project",
+			"tags": [
+				"product"
+			],
+			"text": "Open-source CLI that turns CSV exports into a dashboard."
+		}
+	],
+	"skills": [
+		{
+			"label": "Languages",
+			"items": [
+				"TypeScript",
+				"JavaScript",
+				"SQL"
+			]
+		},
+		{
+			"label": "Backend",
+			"items": [
+				"Node.js",
+				"Next.js",
+				"Prisma",
+				"PostgreSQL"
+			]
+		},
+		{
+			"label": "Frontend",
+			"items": [
+				"React",
+				"Tailwind CSS"
+			]
+		},
+		{
+			"label": "Quality & Ops",
+			"items": [
+				"Vitest",
+				"Playwright",
+				"GitHub Actions",
+				"Vercel"
+			]
+		}
+	],
+	"education": [
+		{
+			"title": "B.Sc. Systems Engineering",
+			"place": "Universidad Example",
+			"year": "2020"
+		}
+	],
+	"languages": "Spanish (native) · English (professional)"
+}

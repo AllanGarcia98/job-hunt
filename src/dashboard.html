@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Job Hunt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+	:root {
+		--bg: #f7f7f5; --panel: #fff; --ink: #1c1c1a; --muted: #6b6b66; --line: #e4e4df;
+		--accent: #2453d6; --good: #1f7a4d; --bad: #b3362b; --warn: #a86a00;
+		font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, sans-serif;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root { --bg: #141413; --panel: #1d1d1b; --ink: #ececea; --muted: #9a9a94; --line: #2e2e2b; --accent: #7d9cf5; --good: #5cc18f; --bad: #ef7d72; --warn: #e0a640; }
+	}
+	* { box-sizing: border-box; }
+	body { margin: 0; background: var(--bg); color: var(--ink); }
+	header { display: flex; gap: 24px; align-items: baseline; padding: 16px 24px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+	header h1 { font-size: 16px; margin: 0; }
+	.stat { color: var(--muted); } .stat b { color: var(--ink); font-size: 18px; font-variant-numeric: tabular-nums; margin-right: 4px; }
+	nav { display: flex; gap: 4px; padding: 12px 24px 0; align-items: center; }
+	nav button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 6px 12px; border-radius: 6px; cursor: pointer; font: inherit; }
+	nav button.on { border-color: var(--accent); color: var(--accent); }
+	nav label { margin-left: auto; color: var(--muted); }
+	main { display: grid; grid-template-columns: minmax(380px, 1fr) minmax(420px, 1.3fr); gap: 16px; padding: 12px 24px 24px; height: calc(100vh - 110px); }
+	#list, #detail { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: auto; }
+	.row { padding: 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; display: grid; grid-template-columns: 38px 1fr; gap: 10px; }
+	.row:hover, .row.sel { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+	.score { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+	.t { font-weight: 600; } .sub { color: var(--muted); font-size: 12.5px; }
+	.chip { display: inline-block; font-size: 11.5px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); margin: 2px 4px 0 0; }
+	.chip.g { color: var(--good); border-color: currentColor; } .chip.b { color: var(--bad); border-color: currentColor; }
+	.st { font-size: 11.5px; color: var(--warn); }
+	#detail { padding: 18px 22px; }
+	#detail h2 { margin: 0 0 2px; font-size: 18px; }
+	.actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+	.actions button, .copy { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; padding: 5px 10px; cursor: pointer; font: inherit; }
+	.actions button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+	.actions button.cur { outline: 2px solid var(--accent); }
+	a { color: var(--accent); }
+	h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 20px 0 6px; }
+	pre { white-space: pre-wrap; font: inherit; margin: 0; background: var(--bg); padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); max-height: 420px; overflow: auto; }
+	.mat { margin-bottom: 12px; } .mat-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-weight: 600; }
+	textarea { width: 100%; min-height: 70px; font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+	.empty { color: var(--muted); padding: 40px; text-align: center; }
+	.hint { color: var(--muted); font-size: 12.5px; }
+	main[hidden] { display: none; }
+	.pane { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: auto; }
+	.checks { padding: 18px 22px; }
+	.checks h2 { margin: 0 0 2px; font-size: 18px; }
+	#checks { list-style: none; padding: 0; margin: 14px 0 0; }
+	#checks li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+	#checks li.done .l { color: var(--muted); text-decoration: line-through; }
+	#checks input { margin-top: 3px; accent-color: var(--good); }
+	#checks .auto { font-size: 11.5px; color: var(--muted); margin-left: 6px; }
+	.cvpane { display: flex; flex-direction: column; }
+	.cvbar { display: flex; gap: 12px; align-items: baseline; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+	#cvframe { flex: 1; width: 100%; border: 0; background: #fff; }
+	@media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } #cvframe { min-height: 80vh; } }
+	code { background: var(--bg); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+	<h1>Job Hunt</h1>
+	<span class="stat"><b id="s-inbox">0</b>por revisar</span>
+	<span class="stat"><b id="s-week">0</b>aplicadas esta semana</span>
+	<span class="stat"><b id="s-applied">0</b>aplicadas en total</span>
+	<span class="stat"><b id="s-rate">0%</b>tasa de respuesta</span>
+	<span class="stat"><b id="s-int">0</b>entrevistas</span>
+	<span class="stat"><b id="s-fu">0</b>seguimientos pendientes</span>
+</header>
+<nav>
+	<button data-v="inbox" class="on">Bandeja</button>
+	<button data-v="pipeline">Pipeline</button>
+	<button data-v="followup">Seguimientos</button>
+	<button data-v="closed">Cerradas / descartadas</button>
+	<button data-v="profile">Mi CV y pendientes</button>
+	<label>Score mínimo <input id="min" type="number" value="50" min="0" max="100" style="width:56px" /></label>
+</nav>
+<main id="profile" hidden>
+	<section class="pane checks">
+		<h2>Antes de aplicar en serio</h2>
+		<p class="hint">Lo marcado como automático se actualiza solo. Lo demás lo marcas tú.</p>
+		<ol id="checks"></ol>
+	</section>
+	<section class="pane cvpane">
+		<div class="cvbar"><b>CV base</b> <a href="/cv.pdf" target="_blank">Abrir en otra pestaña</a> <span class="hint">Cada oferta preparada con /prep tiene su propia versión.</span></div>
+		<iframe id="cvframe" title="CV base"></iframe>
+	</section>
+</main>
+<main id="jobs">
+	<section id="list"></section>
+	<section id="detail"><div class="empty">Elegí una oferta de la lista.</div></section>
+</main>
+<script>
+const LABEL = { new: "Nueva", shortlisted: "Seleccionada", prepared: "Preparada", applied: "Aplicada", responded: "Respondieron", interview: "Entrevista", offer: "Oferta", rejected: "Rechazada", discarded: "Descartada" };
+let view = "inbox", selected = null, rows = [];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const pay = (r) => r.salary_min_month ? `$${r.salary_min_month.toLocaleString()}${r.salary_max_month && r.salary_max_month !== r.salary_min_month ? "–" + r.salary_max_month.toLocaleString() : ""}/mes` : "";
+const chips = (flags) => (flags || "").split("|").filter(Boolean).map((f) => `<span class="chip ${f[0] === "+" ? "g" : "b"}">${esc(f.slice(1))}</span>`).join("");
+
+async function loadStats() {
+	const s = await (await fetch("/api/stats")).json();
+	$("#s-inbox").textContent = s.inbox; $("#s-week").textContent = s.appliedWeek; $("#s-applied").textContent = s.applied;
+	$("#s-rate").textContent = s.applied ? Math.round((s.responded / s.applied) * 100) + "%" : "–";
+	$("#s-int").textContent = s.interviews; $("#s-fu").textContent = s.followups;
+}
+
+async function loadList() {
+	rows = await (await fetch(`/api/jobs?view=${view}&min=${$("#min").value}`)).json();
+	$("#list").innerHTML = rows.length ? rows.map((r) => `
+		<div class="row ${r.id === selected ? "sel" : ""}" data-id="${r.id}">
+			<div class="score">${r.score}</div>
+			<div>
+				<div class="t">${esc(r.title)}</div>
+				<div class="sub">${esc(r.company)} · ${esc(r.location || "Remote")} ${pay(r) ? "· " + pay(r) : ""} · ${esc(r.source)}</div>
+				<div>${r.status !== "new" ? `<span class="st">${LABEL[r.status]}</span> ` : ""}${r.rejected_reason ? `<span class="chip b">${esc(r.rejected_reason)}</span>` : ""}${chips(r.interview_flags)}</div>
+			</div>
+		</div>`).join("") : `<div class="empty">Nada por aquí.</div>`;
+}
+
+async function open(id, action) {
+	selected = id;
+	document.querySelectorAll(".row").forEach((el) => el.classList.toggle("sel", Number(el.dataset.id) === id));
+	const j = await (await fetch(`/api/jobs/${id}${action ? action.path : ""}`, action ? { method: "POST", body: JSON.stringify(action.body) } : undefined)).json();
+	const cvLink = j.hasCv ? `<p><a href="/cv/${j.id}.pdf" target="_blank">CV adaptado (PDF)</a></p>` : "";
+	const mats = cvLink + (j.materials.length
+		? j.materials.map((m, i) => `<div class="mat"><div class="mat-h">${esc(m.name)} <button class="copy" data-i="${i}">Copiar</button></div><pre>${esc(m.content)}</pre></div>`).join("")
+		: `<p class="hint">Sin materiales todavía. En Claude Code: <code>/prep ${j.id}</code></p>`);
+	$("#detail").innerHTML = `
+		<h2>${esc(j.title)}</h2>
+		<div class="sub">${esc(j.company)} · ${esc(j.location || "Remote")} · ${esc(j.job_type || "")} ${j.salary_text ? "· " + esc(j.salary_text) : ""}</div>
+		<div class="sub">Score ${j.score} · ${esc(j.reasons || "")}</div>
+		<div>${chips(j.interview_flags)}</div>
+		<div class="actions">
+			<a href="${esc(j.url)}" target="_blank" rel="noopener"><button class="primary">Abrir oferta</button></a>
+			${["shortlisted", "applied", "responded", "interview", "offer", "rejected", "discarded"].map((s) => `<button data-s="${s}" class="${j.status === s ? "cur" : ""}">${LABEL[s]}</button>`).join("")}
+		</div>
+		${j.applied_at ? `<p class="hint">Aplicada ${j.applied_at.slice(0, 10)}${j.follow_up_at ? " · seguimiento " + j.follow_up_at.slice(0, 10) : ""}</p>` : ""}
+		<h3>Materiales</h3>${mats}
+		<h3>Notas</h3><textarea id="notes" placeholder="Contacto, salario ofrecido, próximos pasos…">${esc(j.notes || "")}</textarea>
+		<h3>Historial</h3>${j.events.map((e) => `<div class="sub">${e.at} · ${LABEL[e.status]}${e.note ? " · " + esc(e.note) : ""}</div>`).join("") || '<div class="sub">—</div>'}
+		<h3>Descripción</h3><pre>${esc(j.description || "")}</pre>`;
+	$("#detail").querySelectorAll("[data-s]").forEach((b) => (b.onclick = async () => { await open(id, { path: "/status", body: { status: b.dataset.s } }); loadList(); loadStats(); }));
+	$("#detail").querySelectorAll(".copy").forEach((b) => (b.onclick = () => { navigator.clipboard.writeText(j.materials[b.dataset.i].content); b.textContent = "Copiado"; setTimeout(() => (b.textContent = "Copiar"), 1200); }));
+	$("#notes").onchange = (e) => fetch(`/api/jobs/${id}/notes`, { method: "POST", body: JSON.stringify({ notes: e.target.value }) });
+}
+
+$("#list").onclick = (e) => { const r = e.target.closest(".row"); if (r) open(Number(r.dataset.id)); };
+document.querySelectorAll("nav button").forEach((b) => (b.onclick = () => {
+	document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+	view = b.dataset.v;
+	const prof = view === "profile";
+	$("#profile").hidden = !prof; $("#jobs").hidden = prof; $("#min").parentElement.hidden = prof;
+	if (prof) loadProfile(); else loadList();
+}));
+
+async function loadProfile(change) {
+	const items = await (await fetch("/api/checklist", change ? { method: "POST", body: JSON.stringify(change) } : undefined)).json();
+	$("#checks").innerHTML = items.map((c) => `
+		<li class="${c.done ? "done" : ""}">
+			<input type="checkbox" data-id="${c.id}" ${c.done ? "checked" : ""} ${c.auto ? "disabled" : ""} aria-label="${esc(c.label)}" />
+			<div><div class="l">${esc(c.label)}${c.auto ? '<span class="auto">automático</span>' : ""}</div><div class="hint">${esc(c.hint)}</div></div>
+		</li>`).join("");
+	$("#checks").querySelectorAll("input:not([disabled])").forEach((i) => (i.onchange = () => loadProfile({ id: i.dataset.id, done: i.checked })));
+	if (!$("#cvframe").src) $("#cvframe").src = "/cv.pdf";
+}
+$("#min").onchange = loadList;
+loadStats(); loadList();
+</script>
+</body>
+</html>

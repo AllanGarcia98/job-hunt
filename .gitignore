@@ -1,0 +1,11 @@
+node_modules
+.DS_Store
+
+# Personal data: never committed. The *.example.* files are the templates.
+data/
+applications/
+out/
+profile/cv.json
+profile/profile.json
+profile/answers.md
+profile/checklist.json
